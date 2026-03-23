@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Seznam knih</title>
+</head>
+<body>
+    {% extends "base.html" %}
+
+    {% block content %}
+
+    <h1>Seznam knih 📚</h1>
+
+    {% for book in books %}
+        <div class="card mb-3 p-3">
+            <strong>{{ book.title }}</strong> – {{ book.author }}<br>
+
+            <a href="{% url 'book_detail' book.id %}" class="btn btn-sm btn-info">Detail</a>
+            <a href="{% url 'book_update' book.id %}" class="btn btn-sm btn-warning">Upravit</a>
+            <a href="{% url 'book_delete' book.id %}" class="btn btn-sm btn-danger">Smazat</a>
+        </div>
+    {% endfor %}
+
+    {% endblock %}
+    <br>
+    <a href="{% url 'book_create' %}">➕ Přidat knihu</a>
+</body>
+</html>
