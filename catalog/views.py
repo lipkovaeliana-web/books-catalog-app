@@ -3,6 +3,7 @@ from django.urls import reverse_lazy
 from django.views import generic
 from django import forms
 from .models import Book
+from django.contrib.auth.mixins import LoginRequiredMixin
 
 
 def home(request):
@@ -29,20 +30,20 @@ class BookForm(forms.ModelForm):
         fields = "__all__"
 
 
-class BookCreate(generic.edit.CreateView):
+class BookCreate(LoginRequiredMixin, generic.edit.CreateView):
     form_class = BookForm
     template_name = "catalog/book_form.html"
     success_url = reverse_lazy("book_list")
 
 
-class BookUpdate(generic.edit.UpdateView):
+class BookUpdate(LoginRequiredMixin, generic.edit.UpdateView):
     model = Book
     form_class = BookForm
     template_name = "catalog/book_form.html"
     success_url = reverse_lazy("book_list")
 
 
-class BookDelete(generic.edit.DeleteView):
+class BookDelete(LoginRequiredMixin, generic.edit.DeleteView):
     model = Book
     template_name = "catalog/book_confirm_delete.html"
     success_url = reverse_lazy("book_list")

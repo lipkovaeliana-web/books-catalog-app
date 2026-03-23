@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Přihlášení</title>
+</head>
+<body>
+    {% extends "base.html" %}
+    {% load crispy_forms_tags %}
+
+    {% block content %}
+    <h1>Přihlášení</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <button type="submit" class="btn btn-primary">Přihlásit se</button>
+    </form>
+    {% endblock %}
+
+</body>
+</html>
