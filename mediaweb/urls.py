@@ -23,6 +23,7 @@ from django.shortcuts import redirect
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("accounts/", include("django.contrib.auth.urls")),
     path("", lambda request: redirect("book_list")),
     path("catalog/", include("catalog.urls")),
 ]
