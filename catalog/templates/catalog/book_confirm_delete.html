@@ -1,28 +1,18 @@
-<!DOCTYPE html>
-<html lang="cs">
-<head>
-    <meta charset="UTF-8">
-    <title>Smazat knihu</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-   {% extends "base.html" %}
+{% block content %}
 
-    {% block content %}
+<h1>Smazat knihu</h1>
 
-    <h1>Smazat knihu</h1>
+<p>Opravdu chceš smazat <strong>{{ object.title }}</strong>?</p>
 
-    <p>Opravdu chceš smazat <strong>{{ object.title }}</strong>?</p>
+<form method="POST">
+    {% csrf_token %}
+    <button class="btn btn-danger">Ano, smazat</button>
+</form>
 
-    <form method="POST">
-        {% csrf_token %}
-        <button class="btn btn-danger">Ano, smazat</button>
-    </form>
+{% endblock %}
 
-    {% endblock %}
+<br>
+<a href="{% url 'book_list' %}">⬅ Zpět na seznam</a>
 
-    <br>
-    <a href="{% url 'book_list' %}">⬅ Zpět na seznam</a>
-
-</body>
-</html>

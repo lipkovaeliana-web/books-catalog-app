@@ -1,34 +1,32 @@
-<!DOCTYPE html>
-<html lang="cs">
-<head>
-    <meta charset="UTF-8">
-    <title>Detail knihy</title>
-</head>
-<body>
-        {% extends "base.html" %}
+{% extends "base.html" %}
 
-        {% block content %}
-        <h1>{{ book.title }}</h1>
-        <small>Autor: {{ book.author }}</small>
-        <h3>Žánr: {{ book.genre }}</h3>
+{% block content %}
 
-        <p>
-            Tagy:
-            {% if book.tags.all %}
-                {% for tag in book.tags.all %}
-                    <span class="badge bg-primary">{{ tag.name }}</span>
-                {% endfor %}
-            {% else %}
-                <span class="text-danger">Tato kniha nemá žádné tagy</span>
-            {% endif %}
-        </p>
+<h1>{{ object.title }}</h1>
+<small>Autor: {{ object.author }}</small>
+<h3>Žánr: {{ object.genre }}</h3>
+
+<h5 class="mt-3">Tagy:</h5>
+
+        {% if object.tags.all %}
+            {% for tag in object.tags.all %}
+                <span class="badge bg-primary">{{ tag.name }}</span>
+            {% endfor %}
+        {% else %}
+            <span class="text-danger">Tato kniha nemá žádné tagy</span>
+        {% endif %}
+
+        <br><br>
 
         {% if user.is_staff %}
-            <a href="{% url 'book_update' book.id %}" class="btn btn-warning">Upravit</a>
-            <a href="{% url 'book_delete' book.id %}" class="btn btn-danger">Smazat</a>
+            <a href="{% url 'book_update' object.id %}" class="btn btn-warning">Upravit</a>
+            <a href="{% url 'book_delete' object.id %}" class="btn btn-danger">Smazat</a>
         {% endif %}
+
+        <br><br>
+
+        <a href="{% url 'book_list' %}">⬅ Zpět na seznam knih</a>
+
         {% endblock %}
-    <br><br>
-    <a href="{% url 'book_list' %}">⬅ Zpět na seznam knih</a>
 </body>
 </html>
