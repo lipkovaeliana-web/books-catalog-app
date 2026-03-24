@@ -1,9 +1,10 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
 from django.views import generic
 from django import forms
 from .models import Book
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib import messages
 
 
 def home(request):
@@ -35,6 +36,12 @@ class BookCreate(LoginRequiredMixin, generic.edit.CreateView):
     template_name = "catalog/book_form.html"
     success_url = reverse_lazy("book_list")
 
+    def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_staff:
+            messages.info(request, "Nemáš práva pro přidání knihy.")
+            return redirect("book_list")
+        return super().dispatch(request, *args, **kwargs)
+
 
 class BookUpdate(LoginRequiredMixin, generic.edit.UpdateView):
     model = Book
@@ -42,8 +49,20 @@ class BookUpdate(LoginRequiredMixin, generic.edit.UpdateView):
     template_name = "catalog/book_form.html"
     success_url = reverse_lazy("book_list")
 
+    def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_staff:
+            messages.info(request, "Nemáš práva pro úpravu knihy.")
+            return redirect("book_list")
+        return super().dispatch(request, *args, **kwargs)
+
 
 class BookDelete(LoginRequiredMixin, generic.edit.DeleteView):
     model = Book
     template_name = "catalog/book_confirm_delete.html"
     success_url = reverse_lazy("book_list")
+
+    def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_staff:
+            messages.info(request, "Nemáš práva pro smazání knihy.")
+            return redirect("book_list")
+        return super().dispatch(request, *args, **kwargs)
